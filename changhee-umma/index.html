@@ -151,8 +151,8 @@
   .info dd{font-size:17px}
   .info dd a{text-decoration:none;color:var(--ink)}
   .info .pic img{width:100%;max-height:260px;border-radius:14px;object-fit:cover}
-  .maps{display:flex;gap:10px;margin-top:12px}
-  .maps a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;
+  .maps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .maps a{flex:0 0 auto;white-space:nowrap;padding:9px 16px!important;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;
           border-radius:999px;padding:9px 12px;background:#fff}
   .maps .nv{border:2px solid #03c75a}
   .maps .nv b{background:#03c75a;color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px}
@@ -206,6 +206,7 @@
     .steps br{display:none}
     .info{grid-template-columns:1fr}
     .bar .in{gap:8px}
+    .maps a{padding:8px 11px!important;font-size:13px;gap:6px}
     .bar a{font-size:16px;padding:11px 6px;gap:6px}
     .bar .tel small{font-size:12px}
     .bar svg{width:22px;height:22px}
@@ -298,17 +299,17 @@
     <h2>가게 정보</h2>
     <div class="info" style="margin-top:16px">
       <dl>
-        <div class="row"><i>📍</i><div><dt>주소</dt><dd>경북 포항시 북구 죽도시장 13길 2-20</dd></div></div>
+        <div class="row"><i>📍</i><div><dt>주소</dt><dd>경북 포항시 북구 죽도시장 13길 2-20
+          <div class="maps">
+          <a class="nv" href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>N</b>네이버 지도 열기</a>
+          <a class="kk" href="https://map.kakao.com/?q=%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>K</b>카카오맵 열기</a>
+        </div></dd></div></div>
         <div class="row"><i>☎️</i><div><dt>전화</dt><dd><a href="tel:0542421693">054-242-1693</a></dd></div></div>
         <div class="row"><i>📱</i><div><dt>휴대폰</dt><dd><a href="tel:01028095795">010-2809-5795</a></dd></div></div>
         <div class="row"><i>👤</i><div><dt>대표</dt><dd>신윤자</dd></div></div>
       </dl>
       <div class="pic">
         <img src="images/market-entrance.webp" alt="포항 죽도시장 입구">
-        <div class="maps">
-          <a class="nv" href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>N</b>네이버 지도 열기</a>
-          <a class="kk" href="https://map.kakao.com/?q=%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>K</b>카카오맵 열기</a>
-        </div>
       </div>
     </div>
   </section>
