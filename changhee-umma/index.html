@@ -109,7 +109,8 @@
   .feat span{font-size:13px;color:var(--muted)}
 
   /* ===== sections ===== */
-  section{margin:46px 0}
+  section{margin:46px 0;scroll-margin-top:calc(var(--navh,68px) + 16px)}
+  .hero{scroll-margin-top:var(--navh,68px)}
   .h2row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
   h2{font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.3;position:relative;padding-bottom:10px}
   h2::after{content:"";position:absolute;left:0;bottom:0;width:100px;height:4px;border-radius:4px;
@@ -335,9 +336,10 @@
 <script>
   (function(){
     var bar=document.querySelector('.bar');
-    function fit(){document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px');}
+    var nav=document.querySelector('.nav');
+    function fit(){var s=document.documentElement.style;s.setProperty('--barh',bar.offsetHeight+'px');s.setProperty('--navh',nav.offsetHeight+'px');}
     fit();
-    if(window.ResizeObserver){new ResizeObserver(fit).observe(bar);}else{window.addEventListener('resize',fit);}
+    if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(bar);ro.observe(nav);}else{window.addEventListener('resize',fit);}
   })();
 </script>
 </body>
