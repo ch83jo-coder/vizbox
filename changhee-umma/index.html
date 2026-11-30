@@ -62,7 +62,7 @@
   a{color:inherit}
   html{scroll-behavior:smooth}
   body{font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);
-       color:var(--ink);line-height:1.6;padding-bottom:calc(var(--barh,110px) + 24px);-webkit-font-smoothing:antialiased}
+       color:var(--ink);line-height:1.6;padding-bottom:calc(var(--barh,110px) + 24px);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
   /* ===== header ===== */
@@ -204,6 +204,12 @@
     .steps .ic{margin:0;flex:0 0 44px;height:40px}
     .steps .arrow{display:none}
     .steps br{display:none}
+    .steps li{gap:10px;font-size:clamp(12px,3.6vw,16px);white-space:nowrap}
+    .steps small{font-size:.85em}
+    .steps .num{flex:0 0 24px;width:24px;height:24px;font-size:13px}
+    .steps .ic{flex:0 0 36px}
+    .steps .ic img{max-height:32px}
+    .note{font-size:12px}
     .info{grid-template-columns:1fr}
     .bar .in{gap:8px}
     .maps a{padding:8px 11px!important;font-size:13px;gap:6px}
