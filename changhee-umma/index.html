@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창희엄마 (구 여남동해) · 포항 죽도시장 활어 전문</title>
+<meta name="description" content="포항 죽도시장 신소라2번 창희엄마. 각종 활어 전문, 전국 주문 배달, 예약 주문 가능. 전화 한 통이면 됩니다.">
+<meta property="og:title" content="창희엄마 · 포항 죽도시장 활어 전문">
+<meta property="og:description" content="그날 들어온 싱싱한 활어, 전화 한 통이면 전국 어디든 보내드립니다.">
+<meta property="og:image" content="images/hero-sashimi.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2d52; --navy2:#13406f; --blue:#1d5c9e; --sun:#ffd23f; --red:#e0352b;
+    --ink:#1a2330; --muted:#5d6874; --bg:#f5f6f8; --card:#fff; --line:#e3e7ec;
+    --title:"Black Han Sans","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);
+       color:var(--ink);line-height:1.6;padding-bottom:96px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* ===== header ===== */
+  .nav{background:var(--navy);position:sticky;top:0;z-index:20}
+  .nav .wrap{display:flex;align-items:center;height:68px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .brand img{width:52px;height:auto}
+  .brand small{display:block;font-size:12px;opacity:.85;line-height:1.2}
+  .brand b{font-family:var(--title);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+  .brand .pill{font-size:12px;background:var(--red);color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;
+               font-family:"Noto Sans KR";font-weight:700;vertical-align:4px}
+  .menu{margin-left:auto;display:flex;align-items:center;gap:28px;list-style:none}
+  .menu a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;opacity:.9;padding:6px 0}
+  .menu a.on{opacity:1;border-bottom:2px solid #fff}
+  .btn-call{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff!important;opacity:1!important;
+            text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px!important;border-radius:10px}
+  .burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:6px}
+
+  /* ===== hero ===== */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero .photo{position:absolute;top:0;right:0;bottom:0;width:62%;
+               background:url(images/hero-sashimi.webp) center/cover no-repeat}
+  .hero .shade{position:absolute;inset:0;
+               background:linear-gradient(90deg,var(--navy) 38%,rgba(11,45,82,.6) 52%,rgba(11,45,82,0) 70%)}
+  .hero .waves{position:absolute;left:-40px;bottom:-30px;width:260px;height:120px;opacity:.5;
+               background:radial-gradient(circle at 50% 100%,transparent 38px,#fff 39px,#fff 42px,transparent 43px,
+                 transparent 58px,#fff 59px,#fff 62px,transparent 63px,transparent 78px,#fff 79px,#fff 82px,transparent 83px) 0 0/130px 120px repeat-x}
+  .hero .wrap{position:relative;padding:44px 20px 112px}
+  .tag{display:inline-block;background:var(--sun);color:var(--navy);font-weight:900;font-size:17px;
+       padding:5px 16px 5px 14px;transform:rotate(-2deg);clip-path:polygon(2% 8%,100% 0,97% 92%,0 100%)}
+  .hero h1{font-family:var(--title);font-weight:400;font-size:84px;line-height:1.05;letter-spacing:-.01em;
+           margin:14px 0 4px;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  .hero .old{font-size:19px;padding-left:120px}
+  .hero .lead{margin-top:22px;font-size:19px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+
+  /* ===== feature card ===== */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:16px;
+            box-shadow:0 8px 26px rgba(11,45,82,.14);margin-top:-80px;position:relative;z-index:2;padding:18px 8px}
+  .feat{display:flex;align-items:center;gap:14px;justify-content:center;padding:4px 14px}
+  .feat+.feat{border-left:1px solid var(--line)}
+  .feat img{height:46px;width:auto;flex:0 0 auto}
+  .feat b{display:block;font-size:20px;font-weight:900;color:var(--navy2);line-height:1.3}
+  .feat.red b{color:var(--red)}
+  .feat span{font-size:13px;color:var(--muted)}
+
+  /* ===== sections ===== */
+  section{margin:46px 0}
+  .h2row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+  h2{font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.3;position:relative;padding-bottom:10px}
+  h2::after{content:"";position:absolute;left:0;bottom:0;width:100px;height:4px;border-radius:4px;
+            background:linear-gradient(90deg,var(--navy2),rgba(19,64,111,0))}
+  .sub{color:var(--muted);font-size:15px;margin-top:8px}
+
+  /* fish */
+  .fish{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .fish figure{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(11,45,82,.08)}
+  .fish img{width:100%;aspect-ratio:12/7;object-fit:cover}
+  .fish figcaption{padding:12px 16px 14px}
+  .fish b{font-size:19px;font-weight:900}
+  .fish b small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+  .fish a{display:inline-flex;align-items:center;gap:4px;color:var(--red);font-weight:700;font-size:15px;text-decoration:none;margin-top:2px}
+  .note{color:var(--muted);font-size:13px;margin-top:12px}
+
+  .banner{border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(11,45,82,.10)}
+  .banner img{width:100%}
+
+  /* steps */
+  .steps{display:flex;align-items:flex-start;justify-content:space-between;list-style:none;gap:6px;margin-top:8px}
+  .steps li{flex:1;text-align:center;position:relative;font-weight:700;font-size:16px;line-height:1.45}
+  .steps .num{position:absolute;left:10%;top:4px;width:30px;height:30px;border-radius:50%;background:#7d6a55;color:#fff;
+              font-weight:900;font-size:15px;display:grid;place-items:center}
+  .steps .ic{height:46px;display:grid;place-items:center;margin-bottom:10px}
+  .steps .ic img{max-height:40px;width:auto}
+  .steps small{font-weight:500;color:var(--muted);font-size:14px}
+  .steps .arrow{flex:0 0 auto;color:#8a939e;font-size:30px;font-weight:300;align-self:center;line-height:1}
+
+  hr{border:0;border-top:1px solid var(--line);margin:40px 0 0}
+
+  /* info */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .info dl{display:grid;gap:12px}
+  .info .row{display:flex;gap:14px;align-items:flex-start}
+  .info .row i{font-style:normal;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;color:var(--navy2);font-size:18px}
+  .info dt{font-weight:700;font-size:15px;line-height:1.3}
+  .info dd{font-size:17px}
+  .info dd a{text-decoration:none;color:var(--ink)}
+  .info .pic img{width:100%;max-height:260px;border-radius:14px;object-fit:cover}
+  .maps{display:flex;gap:10px;margin-top:12px}
+  .maps a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;
+          border-radius:999px;padding:9px 12px;background:#fff}
+  .maps .nv{border:2px solid #03c75a}
+  .maps .nv b{background:#03c75a;color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+  .maps .kk{border:2px solid #fee500}
+  .maps .kk b{background:#fee500;color:#3a1d1d;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin:40px 0 8px;line-height:1.8}
+
+  /* ===== bottom bar ===== */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+       border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .bar .in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+  .bar a{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;text-decoration:none;
+         font-weight:900;font-size:19px;padding:12px 10px;line-height:1.2;text-align:center;white-space:nowrap}
+  .bar .tel{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(224,53,43,.3)}
+  .bar .tel small{display:block;font-size:15px;font-weight:700}
+  .bar .sms{background:var(--navy2);color:#fff}
+  .bar .map{border:2px solid var(--navy2);color:var(--navy2);background:#fff}
+  .bar svg{width:26px;height:26px;flex:0 0 auto}
+
+  /* ===== responsive ===== */
+  @media (max-width:860px){
+    .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:6px 20px 16px}
+    .menu.open{display:flex}
+    .menu li{width:100%}
+    .menu a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .menu a.on{border-bottom:1px solid rgba(255,255,255,.12)}
+    .menu .btn-call{margin-top:12px;justify-content:center}
+    .burger{display:block}
+    .hero .photo{width:100%;opacity:.55}
+    .hero .shade{background:linear-gradient(180deg,rgba(11,45,82,.55),rgba(11,45,82,.85))}
+    .hero h1{font-size:64px}
+    .hero .old{padding-left:0}
+    .hero .lead{font-size:17px}
+    .hero .wrap{padding-bottom:96px}
+    .features{grid-template-columns:1fr;padding:6px 16px;margin-top:-64px}
+    .feat{justify-content:flex-start;padding:12px 4px}
+    .feat+.feat{border-left:0;border-top:1px solid var(--line)}
+    .feat b{font-size:18px}
+    .fish{grid-template-columns:1fr 1fr;gap:12px}
+    .fish figcaption{padding:10px 12px 12px}
+    .fish b{font-size:17px}
+    .steps{flex-direction:column;gap:0;background:#fff;border-radius:14px;padding:4px 16px;box-shadow:0 3px 12px rgba(11,45,82,.06)}
+    .steps li{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 0;width:100%;border-bottom:1px solid var(--line)}
+    .steps li:last-child{border-bottom:0}
+    .steps .num{position:static;flex:0 0 28px;height:28px;width:28px}
+    .steps .ic{margin:0;flex:0 0 44px;height:40px}
+    .steps .arrow{display:none}
+    .steps br{display:none}
+    .info{grid-template-columns:1fr}
+    .bar .in{gap:8px}
+    .bar a{font-size:16px;padding:11px 6px;gap:6px}
+    .bar .tel small{font-size:12px}
+    .bar svg{width:22px;height:22px}
+    h2{font-size:24px}
+  }
+  @media (max-width:420px){
+    .brand b{font-size:24px}
+    .brand img{width:42px}
+    .hero h1{font-size:56px}
+    .bar .in{grid-template-columns:1.4fr 1fr 1fr}
+    .bar a{font-size:14px;gap:4px;padding:11px 4px}
+    .bar svg{width:18px;height:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="images/fish-logo.webp" alt="">
+      <span><small>포항 죽도시장 · 신소라 2번</small><b>창희엄마</b><span class="pill">구, 여남동해</span></span>
+    </a>
+    <button class="burger" aria-label="메뉴" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <ul class="menu" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <li><a class="on" href="#top">홈</a></li>
+      <li><a href="#fish">오늘의 수산물</a></li>
+      <li><a href="#order">주문안내</a></li>
+      <li><a href="#info">가게정보</a></li>
+      <li><a class="btn-call" href="tel:01028095795">📞 전화주문</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="photo" role="img" aria-label="활어회 한 접시"></div>
+  <div class="shade"></div>
+  <div class="waves"></div>
+  <div class="wrap">
+    <span class="tag">포항 죽도시장 신소라 2번</span>
+    <h1>창희엄마</h1>
+    <div class="old">(구, 여남동해)</div>
+    <p class="lead">그날 들어온 싱싱한 활어, <br>전화 한 통이면 전국 어디든 보내드립니다.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="features">
+    <div class="feat"><img src="images/icon-fish.webp" alt=""><div><b>각종 활어 전문</b><span>광어·우럭·도다리·참돔 등</span></div></div>
+    <div class="feat red"><img src="images/icon-delivery.webp" alt=""><div><b>전국 주문 배달</b><span>신선포장으로 전국 배송</span></div></div>
+    <div class="feat"><img src="images/icon-reservation.webp" alt=""><div><b>예약 주문 가능</b><span>원하는 날짜에 맞춰 준비</span></div></div>
+  </div>
+
+  <section id="fish">
+    <div class="h2row"><div><h2>오늘의 추천 수산물</h2><p class="sub">죽도시장에서 오늘 들어온 싱싱한 수산물입니다.</p></div></div>
+    <div class="fish">
+      <figure><img src="images/flounder.webp" alt="광어회"><figcaption><b>광어 <small>(제철 활어)</small></b> <br><a href="tel:01028095795">📞 당일 시세 문의</a></figcaption></figure>
+      <figure><img src="images/yellowtail.webp" alt="대방어회"><figcaption><b>대방어 <small>(겨울철 별미)</small></b> <br><a href="tel:01028095795">📞 당일 시세 문의</a></figcaption></figure>
+      <figure><img src="images/red-seabream.webp" alt="참돔회"><figcaption><b>참돔 <small>(쫀득한 식감)</small></b> <br><a href="tel:01028095795">📞 당일 시세 문의</a></figcaption></figure>
+      <figure><img src="images/crab.webp" alt="대게"><figcaption><b>대게 <small>(포항 특산)</small></b> <br><a href="tel:01028095795">📞 당일 시세 문의</a></figcaption></figure>
+    </div>
+    <p class="note">※ 사진은 예시 이미지입니다. 실제 상품은 그날 들어온 생선으로 준비해 드려요.</p>
+  </section>
+
+  <div class="banner"><img src="images/harbor-banner.webp" alt="포항의 바다를 당신의 식탁으로!"></div>
+
+  <section id="order">
+    <h2>주문은 이렇게 하세요</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div class="ic"><img src="images/icon-phone.webp" alt=""></div><div>전화 또는 <br>문자로 문의</div></li>
+      <li class="arrow" aria-hidden="true">›</li>
+      <li><span class="num">2</span><div class="ic"><img src="images/icon-order-fish.webp" alt=""></div><div>원하시는 생선, <br>양, 배송일 상담</div></li>
+      <li class="arrow" aria-hidden="true">›</li>
+      <li><span class="num">3</span><div class="ic"><img src="images/icon-package.webp" alt=""></div><div>포장 후 <br>방문 수령 또는 택배 배송</div></li>
+      <li class="arrow" aria-hidden="true">›</li>
+      <li><span class="num">4</span><div class="ic"><img src="images/icon-payment.webp" alt=""></div><div>결제 안내 <br><small>(통화 시 자세히 안내)</small></div></li>
+    </ol>
+    <hr>
+  </section>
+
+  <section id="info">
+    <h2>가게 정보</h2>
+    <div class="info" style="margin-top:16px">
+      <dl>
+        <div class="row"><i>📍</i><div><dt>주소</dt><dd>경북 포항시 북구 죽도시장 13길 2-20</dd></div></div>
+        <div class="row"><i>☎️</i><div><dt>전화</dt><dd><a href="tel:0542421693">054-242-1693</a></dd></div></div>
+        <div class="row"><i>📱</i><div><dt>휴대폰</dt><dd><a href="tel:01028095795">010-2809-5795</a></dd></div></div>
+        <div class="row"><i>👤</i><div><dt>대표</dt><dd>신윤자</dd></div></div>
+      </dl>
+      <div class="pic">
+        <img src="images/market-entrance.webp" alt="포항 죽도시장 입구">
+        <div class="maps">
+          <a class="nv" href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>N</b>네이버 지도 열기</a>
+          <a class="kk" href="https://map.kakao.com/?q=%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5%2013%EA%B8%B8%202-20" target="_blank" rel="noopener"><b>K</b>카카오맵 열기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>신소라 2번 창희엄마 (구, 여남동해) · 대표 신윤자 <br>경북 포항시 북구 죽도시장 13길 2-20</footer>
+</main>
+
+<nav class="bar">
+  <div class="in">
+    <a class="tel" href="tel:01028095795">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span>전화 주문하기<small>010-2809-5795</small></span>
+    </a>
+    <a class="sms" href="sms:01028095795">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.2-2.4c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8s-4.5-8-10-8zM7.5 12.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+      <span>문자 주문</span>
+    </a>
+    <a class="map" href="#info">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>가게 위치</span>
+    </a>
+  </div>
+</nav>
+
+</body>
+</html>
