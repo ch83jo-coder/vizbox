@@ -1,0 +1,21 @@
+{
+  "name": "창희엄마 · 포항 죽도시장 활어",
+  "short_name": "창희엄마",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0b2d52",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
