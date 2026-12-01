@@ -378,6 +378,21 @@
     function fit(){var s=document.documentElement.style;s.setProperty('--barh',bar.offsetHeight+'px');s.setProperty('--navh',nav.offsetHeight+'px');}
     fit();
     if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(bar);ro.observe(nav);}else{window.addEventListener('resize',fit);}
+
+    // 스크롤 위치에 맞춰 상단 메뉴 밑줄(.on) 이동
+    var links=[].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    var ticking=false;
+    function spy(){
+      ticking=false;
+      var line=nav.offsetHeight+window.innerHeight*0.3, cur=0;
+      for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<=line)cur=i;}
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
+      links.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy);}},{passive:true});
+    window.addEventListener('resize',spy);
+    spy();
   })();
 </script>
 </body>
