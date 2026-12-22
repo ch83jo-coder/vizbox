@@ -5,6 +5,7 @@ import imagesJson from "@/content/images.json";
 import * as content from "./index";
 
 afterEach(() => {
+  vi.doUnmock("@/content/images.json");
   vi.unstubAllEnvs();
   vi.resetModules();
 });
@@ -27,9 +28,21 @@ describe("コンテンツ", () => {
   it("本番では承認前の画像を使うと失敗する", async () => {
     vi.stubEnv("SITE_STAGE", "production");
     vi.resetModules();
+    vi.doMock("@/content/images.json", () => ({
+      default: [
+        { ...imagesJson[0], id: "pending", rights_status: "pending" },
+        { ...imagesJson[0], id: "no-date", approved_at: null },
+        {
+          ...imagesJson[0],
+          id: "ok",
+          rights_status: "cleared",
+          approved_at: "2027-01-01T00:00:00Z",
+        },
+      ],
+    }));
     const production = await import("./index");
-    for (const { id, rights_status, approved_at } of imagesJson)
-      if (rights_status !== "cleared" || !approved_at)
-        expect(() => production.getImage(id)).toThrow(id);
+    expect(() => production.getImage("pending")).toThrow("pending");
+    expect(() => production.getImage("no-date")).toThrow("no-date");
+    expect(production.getImage("ok").id).toBe("ok");
   });
 });

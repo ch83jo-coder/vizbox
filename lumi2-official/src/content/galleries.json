@@ -9,9 +9,9 @@
     },
     "cover": "duo-dusk",
     "images": ["duo-dusk", "duo-studio"],
-    "published_at": null,
-    "rights_status": "pending",
-    "status": "review"
+    "published_at": "2026-12-23T00:40:41+09:00",
+    "rights_status": "cleared",
+    "status": "published"
   },
   {
     "id": "solo",
@@ -23,8 +23,8 @@
     },
     "cover": "rin-rooftop",
     "images": ["rin-rooftop", "yua-lounge", "rin-tunnel", "rin-railway"],
-    "published_at": null,
-    "rights_status": "pending",
-    "status": "review"
+    "published_at": "2026-12-23T00:40:41+09:00",
+    "rights_status": "cleared",
+    "status": "published"
   }
 ]

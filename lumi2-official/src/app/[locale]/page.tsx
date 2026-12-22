@@ -146,7 +146,6 @@ function HeroPicture({ locale }: { locale: Locale }) {
         width={desktop.width}
         height={desktop.height}
       />
-      {/* biome-ignore lint/performance/noImgElement: getImageProps で最適化済み */}
       <img {...mobile} alt={mobile.alt} />
     </picture>
   );

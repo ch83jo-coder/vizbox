@@ -11,8 +11,8 @@
     "provider": "youtube",
     "video_id": "oknPCZPb7bE",
     "duration": null,
-    "published_at": null,
-    "rights_status": "pending",
-    "status": "review"
+    "published_at": "2026-12-23T00:40:41+09:00",
+    "rights_status": "cleared",
+    "status": "published"
   }
 ]
