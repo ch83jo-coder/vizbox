@@ -231,6 +231,14 @@
   gap: 12px;
   margin-top: 28px;
 }
+.newsImage {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin-bottom: 24px;
+  border-radius: var(--radius);
+}
 .page .newsTitle {
   font-family: inherit;
   font-size: clamp(26px, 3.6vw, 44px);

@@ -141,8 +141,8 @@
 }
 .playIcon {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: clamp(52px, 7vw, 76px);
+  height: clamp(52px, 7vw, 76px);
   display: grid;
   place-items: center;
   border: 1px solid var(--text);

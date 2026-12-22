@@ -50,8 +50,8 @@ export default async function Page({ params }: Props) {
             width={photo.width}
             height={photo.height}
             alt={photo.alt}
-            sizes="100vw"
-            style={{ height: "auto" }}
+            sizes="(min-width: 768px) 720px, 100vw"
+            className={styles.newsImage}
           />
         )}
         <p>{item.localized_body[locale]}</p>
