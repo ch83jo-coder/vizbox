@@ -2,8 +2,6 @@ import type { Locale } from "./index";
 
 const ja = {
   tagline: "ふたりの光、ひとつの未来。",
-  description:
-    "AIバーチャルデュオ LUMI:2(ルミツー)の公式サイト。RINとYUAのプロフィール、ビジュアル、最新情報をお届けします。",
   meetDuo: "メンバーを見る",
   gallery: "ギャラリー",
   viewAll: "すべて見る",
@@ -34,6 +32,9 @@ const ja = {
   enlarge: "拡大",
   listen: "聴く",
   lyrics: "歌詞",
+  officialSite: "公式サイト",
+  siteName: "LUMI:2(ルミツー)公式サイト",
+  songTitleSuffix: "歌詞・MV",
   youtubeChannel: "YouTubeチャンネル",
   youtubeShorts: "Shorts集",
   viewSong: "曲を見る",
@@ -57,8 +58,6 @@ export type Messages = typeof ja;
 
 const ko: Messages = {
   tagline: "두 개의 빛, 하나의 미래.",
-  description:
-    "AI 버추얼 듀오 LUMI:2 공식 사이트. RIN과 YUA의 프로필, 비주얼, 최신 소식을 전합니다.",
   meetDuo: "멤버 보기",
   gallery: "갤러리",
   viewAll: "전체 보기",
@@ -89,6 +88,9 @@ const ko: Messages = {
   enlarge: "확대",
   listen: "듣기",
   lyrics: "가사",
+  officialSite: "공식 사이트",
+  siteName: "LUMI:2 공식 사이트",
+  songTitleSuffix: "가사·MV",
   youtubeChannel: "YouTube 채널",
   youtubeShorts: "Shorts 모음",
   viewSong: "곡 보기",
@@ -110,8 +112,6 @@ const ko: Messages = {
 
 const en: Messages = {
   tagline: "Two Lights, One Future.",
-  description:
-    "The official website of LUMI:2, an AI virtual duo. Profiles, visuals and news from RIN and YUA.",
   meetDuo: "Meet the Duo",
   gallery: "Gallery",
   viewAll: "View all",
@@ -142,6 +142,9 @@ const en: Messages = {
   enlarge: "Enlarge",
   listen: "Listen",
   lyrics: "Lyrics",
+  officialSite: "Official Website",
+  siteName: "LUMI:2 Official Website",
+  songTitleSuffix: "Lyrics & Music Video",
   youtubeChannel: "YouTube channel",
   youtubeShorts: "Shorts playlist",
   viewSong: "View song",

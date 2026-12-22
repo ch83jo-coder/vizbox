@@ -1,11 +1,11 @@
 /** 刻印は Cormorant Garamond(OFL)のアウトライン。コロンは月(RIN)と太陽(YUA)の二つの光 */
-export function Logo({ className }: { className?: string }) {
+export function Logo({ decorative = false }: { decorative?: boolean }) {
   return (
     <svg
-      className={className}
       viewBox="0 0 3514 665"
       role="img"
       aria-label="LUMI:2"
+      aria-hidden={decorative || undefined}
     >
       <path
         fill="currentColor"

@@ -1,7 +1,7 @@
 import { ReleaseGrid } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import type { Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { sectionMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -9,7 +9,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return pageMetadata(locale, "/music", "MUSIC");
+  return sectionMetadata(locale, "music");
 }
 
 export default async function Page({

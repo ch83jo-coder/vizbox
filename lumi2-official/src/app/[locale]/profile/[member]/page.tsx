@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toPhoto } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { MemberSymbol } from "@/components/ui/MemberSymbol";
 import { getMembers } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo/pages";
 
 type Props = { params: Promise<{ locale: Locale; member: string }> };
 
@@ -24,12 +26,13 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const { locale, item } = await load(params);
-  return pageMetadata(
+  return pageMetadata({
     locale,
-    `/profile/${item.id}`,
-    item.name,
-    item.localized_bio[locale],
-  );
+    path: `/profile/${item.id}`,
+    title: `${item.name}(${item.localized_name[locale]}) | LUMI:2 ${MESSAGES[locale].officialSite}`,
+    description: `${item.localized_bio[locale]} ${PAGE_SEO[locale].profile.description}`,
+    image: item.og_image,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -38,6 +41,7 @@ export default async function Page({ params }: Props) {
   const photo = toPhoto(item.image, locale);
   return (
     <div className={`${styles.wrap} ${styles.page}`}>
+      <JsonLd locale={locale} build={(b) => b.member(item)} />
       <Link href={`/${locale}/profile`} className={styles.back}>
         ← PROFILE
       </Link>

@@ -5,7 +5,7 @@ import styles from "@/components/sections/sections.module.css";
 import { getGalleries } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
-import { pageMetadata } from "@/lib/seo";
+import { sectionMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return pageMetadata(locale, "/gallery", "GALLERY");
+  return sectionMetadata(locale, "gallery");
 }
 
 export default async function Page({

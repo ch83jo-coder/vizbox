@@ -30,6 +30,9 @@ yarn test:e2e    # 360/390/768/1440 の画面、メニュー、ライトボッ�
 | --- | --- |
 | `SITE_STAGE` | `production` のときだけ本番扱い。それ以外はプレビュー(noindex・上部に表示・審査中のものも見える) |
 | `NEXT_PUBLIC_SITE_URL` | 公式ドメイン。未設定なら canonical・hreflang・sitemap を出さない |
+| `GOOGLE_SITE_VERIFICATION` / `NAVER_SITE_VERIFICATION` | Search Console・Naver Search Advisor の確認コード(任意) |
+
+検索用のタイトルと説明は `src/lib/seo/pages.ts`、構造化データは `src/lib/seo/jsonld.ts` にあります。
 
 本番に出るのは `status: "published"`、`published_at` が過去、`rights_status: "cleared"` のものだけです。`draft` と `archived` はプレビューにも出ません。日時指定の公開はビルド時に判定するため、その時刻以降に再デプロイしてください。
 

@@ -34,6 +34,7 @@ export const memberSchema = z.object({
   roles: z.array(z.string()),
   roles_proposal: z.array(z.string()),
   image: slug,
+  og_image: slug,
   symbol: z.enum(["crescent_moon", "sun"]),
   status,
 });
@@ -53,6 +54,7 @@ export const newsSchema = z.object({
   localized_title: localized,
   localized_body: localized,
   image: slug.nullable(),
+  og_image: slug.nullable(),
   link: httpsUrl.nullable(),
   published_at: dateTime,
   status,
@@ -64,6 +66,7 @@ export const releaseSchema = z.object({
   localized_title: localized,
   localized_description: localized,
   cover: slug.nullable(),
+  og_image: slug.nullable(),
   video_id: youtubeId.nullable(),
   tracks: z.array(z.string()),
   /** 原文のまま。改行はそのまま表示する */

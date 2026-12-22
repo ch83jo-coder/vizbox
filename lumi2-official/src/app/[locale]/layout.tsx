@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Inter,
@@ -25,7 +25,16 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jp = Noto_Sans_JP({ preload: false, variable: "--font-cjk" });
 const kr = Noto_Sans_KR({ preload: false, variable: "--font-cjk" });
 
-export const metadata = SITE_URL ? { metadataBase: new URL(SITE_URL) } : {};
+export const metadata: Metadata = {
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  // Search Console と Naver Search Advisor の確認コードは環境変数で渡す
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.NAVER_SITE_VERIFICATION
+      ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION }
+      : undefined,
+  },
+};
 export const viewport: Viewport = { themeColor: "#090D1C" };
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 

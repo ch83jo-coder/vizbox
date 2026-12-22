@@ -3,7 +3,7 @@ import styles from "@/components/sections/sections.module.css";
 import { NewsList } from "@/components/ui/NewsList";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
-import { pageMetadata } from "@/lib/seo";
+import { sectionMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return pageMetadata(locale, "/news", "NEWS");
+  return sectionMetadata(locale, "news");
 }
 
 export default async function Page({

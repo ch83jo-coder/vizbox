@@ -7,6 +7,7 @@ import { getGalleries } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo/pages";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -23,11 +24,13 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const { locale, item } = await load(params);
-  return pageMetadata(
+  return pageMetadata({
     locale,
-    `/gallery/${item.slug}`,
-    item.localized_title[locale],
-  );
+    path: `/gallery/${item.slug}`,
+    title: `${item.localized_title[locale]} | LUMI:2 ${MESSAGES[locale].gallery}`,
+    description: PAGE_SEO[locale].gallery.description,
+    image: null,
+  });
 }
 
 export default async function Page({ params }: Props) {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, toPhoto } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
 import ui from "@/components/ui/ui.module.css";
 import { getNews } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
@@ -23,12 +24,16 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const { locale, item } = await load(params);
-  return pageMetadata(
+  return pageMetadata({
     locale,
-    `/news/${item.slug}`,
-    item.localized_title[locale],
-    item.localized_body[locale],
-  );
+    path: `/news/${item.slug}`,
+    title: `${item.localized_title[locale]} | LUMI:2`,
+    description: item.localized_body[locale],
+    image: item.og_image,
+    article: item.published_at
+      ? { publishedTime: item.published_at }
+      : undefined,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -36,6 +41,7 @@ export default async function Page({ params }: Props) {
   const photo = item.image ? toPhoto(item.image, locale) : null;
   return (
     <div className={`${styles.wrap} ${styles.page}`}>
+      <JsonLd locale={locale} build={(b) => b.news(item)} />
       <Link href={`/${locale}/news`} className={styles.back}>
         ← NEWS
       </Link>

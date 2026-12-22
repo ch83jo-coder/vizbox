@@ -17,11 +17,15 @@ describe("コンテンツ", () => {
   });
   it("参照している画像 ID がすべて解決できる", () => {
     const ids = [
-      ...content.getMembers().map((m) => m.image),
+      ...content.getMembers().flatMap((m) => [m.image, m.og_image]),
       ...content.getGalleries().flatMap((g) => [g.cover, ...g.images]),
-      ...content.getReleases().flatMap((r) => r.cover ?? []),
+      ...content
+        .getReleases()
+        .flatMap((r) => [r.cover ?? [], r.og_image ?? []].flat()),
       ...content.getMovies().flatMap((m) => m.poster ?? []),
-      ...content.getNews().flatMap((n) => n.image ?? []),
+      ...content
+        .getNews()
+        .flatMap((n) => [n.image ?? [], n.og_image ?? []].flat()),
     ];
     for (const id of ids) expect(content.getImage(id).id).toBe(id);
   });

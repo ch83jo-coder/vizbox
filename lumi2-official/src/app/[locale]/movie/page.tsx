@@ -1,7 +1,9 @@
 import { MovieGrid, VideoLinks } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { getMovies } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { sectionMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -9,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return pageMetadata(locale, "/movie", "MOVIE");
+  return sectionMetadata(locale, "movie");
 }
 
 export default async function Page({
@@ -20,6 +22,7 @@ export default async function Page({
   const { locale } = await params;
   return (
     <div className={`${styles.wrap} ${styles.page}`}>
+      <JsonLd locale={locale} build={(b) => b.movies(getMovies())} />
       <h1>MOVIE</h1>
       <MovieGrid locale={locale} />
       <VideoLinks locale={locale} />

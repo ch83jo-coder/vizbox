@@ -16,7 +16,8 @@
     "image": "futatsu-no-hoshi-mv",
     "link": "https://youtu.be/oknPCZPb7bE",
     "published_at": "2026-12-23T00:00:00+09:00",
-    "status": "published"
+    "status": "published",
+    "og_image": "og-futatsu-no-hoshi"
   },
   {
     "id": "youtube-channel-open",
@@ -35,6 +36,7 @@
     "image": null,
     "link": "https://www.youtube.com/@LUMI2official",
     "published_at": "2026-12-22T00:00:00+09:00",
-    "status": "published"
+    "status": "published",
+    "og_image": null
   }
 ]

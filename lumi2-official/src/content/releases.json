@@ -43,8 +43,9 @@
     ],
     "links": [],
     "release_date": null,
-    "published_at": "2026-12-23T00:48:27+09:00",
+    "published_at": "2026-12-23T00:00:00+09:00",
     "rights_status": "cleared",
-    "status": "published"
+    "status": "published",
+    "og_image": "og-futatsu-no-hoshi"
   }
 ]

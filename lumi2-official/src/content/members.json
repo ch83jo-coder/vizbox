@@ -16,7 +16,8 @@
     "roles_proposal": ["Leader", "Main Vocal"],
     "image": "rin-profile",
     "symbol": "crescent_moon",
-    "status": "published"
+    "status": "published",
+    "og_image": "og-rin"
   },
   {
     "id": "yua",
@@ -35,6 +36,7 @@
     "roles_proposal": ["Main Dancer", "Vocal"],
     "image": "yua-profile",
     "symbol": "sun",
-    "status": "published"
+    "status": "published",
+    "og_image": "og-yua"
   }
 ]

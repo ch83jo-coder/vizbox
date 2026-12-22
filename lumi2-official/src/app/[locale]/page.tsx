@@ -11,13 +11,14 @@ import {
   VideoLinks,
 } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Logo } from "@/components/ui/Logo";
 import { NewsRows } from "@/components/ui/NewsList";
 import ui from "@/components/ui/ui.module.css";
 import { getGalleries } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { sectionMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -25,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  return pageMetadata(locale, "");
+  return sectionMetadata(locale, "home");
 }
 
 export default async function Home({
@@ -47,27 +48,14 @@ export default async function Home({
     .slice(0, 3);
   return (
     <>
-      {SITE_URL && (
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定値のみの構造化データ
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "LUMI:2",
-              url: `${SITE_URL}/${locale}`,
-              inLanguage: locale,
-            }),
-          }}
-        />
-      )}
+      <JsonLd locale={locale} build={(b) => b.home()} />
       <section className={styles.hero}>
         <HeroPicture locale={locale} />
         <div className={`${styles.wrap} ${styles.heroText}`}>
           <p className={styles.eyebrow}>OFFICIAL WEBSITE</p>
           <h1 className={styles.wordmark}>
-            <Logo />
+            <span className={styles.srOnly}>{t.siteName}</span>
+            <Logo decorative />
           </h1>
           <p className={styles.tagline}>{t.tagline}</p>
           <div className={styles.ctas}>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReleaseVisual } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import { JsonLd } from "@/components/ui/JsonLd";
 import ui from "@/components/ui/ui.module.css";
 import { getReleases } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
@@ -23,11 +24,13 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const { locale, item } = await load(params);
-  return pageMetadata(
+  return pageMetadata({
     locale,
-    `/music/${item.slug}`,
-    item.localized_title[locale],
-  );
+    path: `/music/${item.slug}`,
+    title: `${item.localized_title[locale]} ${MESSAGES[locale].songTitleSuffix} | LUMI:2`,
+    description: item.localized_description[locale],
+    image: item.og_image,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -35,6 +38,7 @@ export default async function Page({ params }: Props) {
   const t = MESSAGES[locale];
   return (
     <div className={`${styles.wrap} ${styles.page}`}>
+      <JsonLd locale={locale} build={(b) => b.release(item)} />
       <Link href={`/${locale}/music`} className={styles.back}>
         ← MUSIC
       </Link>
