@@ -1,0 +1,18 @@
+[
+  {
+    "id": "movie-001",
+    "slug": "movie-001",
+    "localized_title": {
+      "ja": "YouTube 動画",
+      "ko": "YouTube 영상",
+      "en": "YouTube video"
+    },
+    "poster": null,
+    "provider": "youtube",
+    "video_id": "oknPCZPb7bE",
+    "duration": null,
+    "published_at": null,
+    "rights_status": "pending",
+    "status": "review"
+  }
+]

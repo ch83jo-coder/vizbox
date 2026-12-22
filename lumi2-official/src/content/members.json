@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rin",
+    "name": "RIN",
+    "localized_name": {
+      "ja": "リン",
+      "ko": "린",
+      "en": "Rin"
+    },
+    "localized_bio": {
+      "ja": "静かな夜に寄り添う、澄んだ歌声。",
+      "ko": "고요한 밤에 스며드는 맑은 목소리.",
+      "en": "A clear voice that stays with you through the night."
+    },
+    "roles": [],
+    "roles_proposal": ["Leader", "Main Vocal"],
+    "image": "rin-profile",
+    "symbol": "crescent_moon",
+    "status": "published"
+  },
+  {
+    "id": "yua",
+    "name": "YUA",
+    "localized_name": {
+      "ja": "ユア",
+      "ko": "유아",
+      "en": "Yua"
+    },
+    "localized_bio": {
+      "ja": "明日を照らす、まっすぐな笑顔。",
+      "ko": "내일을 밝히는 솔직한 미소.",
+      "en": "A radiant smile that lights up tomorrow."
+    },
+    "roles": [],
+    "roles_proposal": ["Main Dancer", "Vocal"],
+    "image": "yua-profile",
+    "symbol": "sun",
+    "status": "published"
+  }
+]

@@ -1,0 +1,128 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const PATHS = [
+  "",
+  "/news",
+  "/profile",
+  "/profile/rin",
+  "/profile/yua",
+  "/music",
+  "/movie",
+  "/gallery",
+  "/gallery/duo",
+  "/gallery/solo",
+  "/about",
+];
+const isDrawer = (page: Page) => (page.viewportSize()?.width ?? 0) < 900;
+
+for (const locale of ["ja", "ko", "en"]) {
+  test(`${locale}: 全ページが横にはみ出さず表示される`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    for (const path of PATHS) {
+      const response = await page.goto(`/${locale}${path}`);
+      expect(response?.status(), path).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.locator("h1")).toHaveCount(1);
+      const { scroll, client, cut } = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+        cut: [...document.querySelectorAll("h1,h2,h3,p,a,button,dd")]
+          .filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth)
+          .map((e) => e.outerHTML.slice(0, 80)),
+      }));
+      expect(scroll, path).toBeLessThanOrEqual(client);
+      expect(cut, path).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test("ルートは /ja へ、未知のパスは 404", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/ja$/);
+  for (const path of ["/ko/none", "/ko/gallery/none", "/fr", "/ja/story"])
+    expect((await page.goto(path))?.status(), path).toBe(404);
+  await page.goto("/ko/none");
+  await expect(page.locator("h1")).toHaveText("페이지를 찾을 수 없습니다");
+});
+
+test("メニューで移動し、言語を替えても同じページに留まる", async ({ page }) => {
+  await page.goto("/ja");
+  const drawer = page.locator("header dialog");
+  const open = async () => {
+    if (isDrawer(page))
+      await page.getByRole("button", { name: /メニューを開く/ }).click();
+  };
+  await open();
+  await page.getByRole("link", { name: "PROFILE", exact: true }).click();
+  await expect(page).toHaveURL(/\/ja\/profile$/);
+  await expect(drawer).toBeHidden();
+  await open();
+  await expect(
+    page.getByRole("link", { name: "PROFILE", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: /^KR/ }).click();
+  await expect(page).toHaveURL(/\/ko\/profile$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+});
+
+test("ドロワーは Esc で閉じてフォーカスが戻る", async ({ page }) => {
+  test.skip(!isDrawer(page), "ドロワーのない幅");
+  await page.goto("/en");
+  const button = page.getByRole("button", { name: "Open menu" });
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("header dialog")).toBeVisible();
+  for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
+  expect(
+    await page.evaluate(
+      () =>
+        document.activeElement === document.body ||
+        !!document.activeElement?.closest("dialog"),
+    ),
+  ).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("header dialog")).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("ライトボックスをキーボードで操作できる", async ({ page }) => {
+  await page.goto("/en/gallery/solo");
+  const first = page.getByRole("button", { name: /^Enlarge/ }).first();
+  await first.focus();
+  await page.keyboard.press("Enter");
+  const box = page.getByRole("dialog", { name: "Solo" });
+  await expect(box.getByText("1 / 4")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(box.getByText("2 / 4")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(box.getByText("4 / 4")).toBeVisible();
+  await expect(box.locator("img")).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press("Escape");
+  await expect(box).toBeHidden();
+  await expect(first).toBeFocused();
+});
+
+test("YouTube は再生を押すまで読み込まない", async ({ page }) => {
+  await page.route(/youtube/, (route) => route.fulfill({ body: "player" }));
+  await page.goto("/en/movie");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Play video/ }).click();
+  await expect(page.locator("iframe")).toHaveAttribute(
+    "src",
+    /youtube-nocookie\.com\/embed\/[\w-]{11}/,
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.locator("iframe")).toHaveCount(0);
+});
+
+test("プレビューは noindex と明示表示がある", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+  await expect(page.getByText(/^Preview version/)).toBeVisible();
+});

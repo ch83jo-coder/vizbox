@@ -1,0 +1,30 @@
+[
+  {
+    "id": "duo",
+    "slug": "duo",
+    "localized_title": {
+      "ja": "デュオ",
+      "ko": "듀오",
+      "en": "Duo"
+    },
+    "cover": "duo-dusk",
+    "images": ["duo-dusk", "duo-studio"],
+    "published_at": null,
+    "rights_status": "pending",
+    "status": "review"
+  },
+  {
+    "id": "solo",
+    "slug": "solo",
+    "localized_title": {
+      "ja": "ソロ",
+      "ko": "솔로",
+      "en": "Solo"
+    },
+    "cover": "rin-rooftop",
+    "images": ["rin-rooftop", "yua-lounge", "rin-tunnel", "rin-railway"],
+    "published_at": null,
+    "rights_status": "pending",
+    "status": "review"
+  }
+]
