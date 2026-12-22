@@ -6,6 +6,7 @@ import styles from "./layout.module.css";
 
 const LINK_LABELS: Record<string, string> = {
   youtube: "YouTube",
+  youtube_shorts: "YouTube Shorts",
   x: "X",
   instagram: "Instagram",
   tiktok: "TikTok",
@@ -30,7 +31,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        <small>© LUMI:2</small>
+        <small>© LUMI:2 / SoloEngine</small>
       </div>
     </footer>
   );

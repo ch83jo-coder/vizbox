@@ -9,6 +9,7 @@ const slug = z.string().regex(/^[a-z0-9-]+$/);
 const status = z.enum(["draft", "review", "approved", "published", "archived"]);
 const rights = z.enum(["pending", "cleared"]);
 const dateTime = z.iso.datetime({ offset: true }).nullable();
+const youtubeId = z.string().regex(/^[\w-]{11}$/);
 const httpsUrl = z.url({ protocol: /^https$/ });
 
 export const imageSchema = z.object({
@@ -52,6 +53,7 @@ export const newsSchema = z.object({
   localized_title: localized,
   localized_body: localized,
   image: slug.nullable(),
+  link: httpsUrl.nullable(),
   published_at: dateTime,
   status,
 });
@@ -60,10 +62,14 @@ export const releaseSchema = z.object({
   id: z.string(),
   slug,
   localized_title: localized,
-  cover: slug,
+  localized_description: localized,
+  cover: slug.nullable(),
+  video_id: youtubeId.nullable(),
   tracks: z.array(z.string()),
+  /** 原文のまま。改行はそのまま表示する */
+  lyrics: z.array(z.object({ section: z.string(), text: z.string().min(1) })),
   links: z.array(z.object({ label: z.string(), url: httpsUrl })),
-  release_date: z.iso.date(),
+  release_date: z.iso.date().nullable(),
   published_at: dateTime,
   rights_status: rights,
   status,
@@ -75,7 +81,7 @@ export const movieSchema = z.object({
   localized_title: localized,
   poster: slug.nullable(),
   provider: z.literal("youtube"),
-  video_id: z.string().regex(/^[\w-]{11}$/),
+  video_id: youtubeId,
   duration: z.string().nullable(),
   published_at: dateTime,
   rights_status: rights,

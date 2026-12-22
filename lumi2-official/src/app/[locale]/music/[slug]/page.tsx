@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { toPhoto } from "@/components/sections";
+import { ReleaseVisual } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import ui from "@/components/ui/ui.module.css";
 import { getReleases } from "@/lib/content";
@@ -34,32 +33,25 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { locale, item } = await load(params);
   const t = MESSAGES[locale];
-  const cover = toPhoto(item.cover, locale);
   return (
     <div className={`${styles.wrap} ${styles.page}`}>
       <Link href={`/${locale}/music`} className={styles.back}>
         ← MUSIC
       </Link>
-      <div className={styles.profile}>
-        <Image
-          src={cover.path}
-          width={cover.width}
-          height={cover.height}
-          alt={cover.alt}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          loading="eager"
-        />
+      <div className={styles.songDetail}>
         <div>
-          <h1>{item.localized_title[locale]}</h1>
-          <p className={styles.meta}>
-            {item.release_date.replaceAll("-", ".")}
-          </p>
-          <h2>{t.tracks}</h2>
-          <ol>
-            {item.tracks.map((track) => (
-              <li key={track}>{track}</li>
-            ))}
-          </ol>
+          <h1 className={styles.songTitle} lang="ja">
+            {item.localized_title[locale]}
+          </h1>
+          {item.release_date && (
+            <p className={styles.meta}>
+              {item.release_date.replaceAll("-", ".")}
+            </p>
+          )}
+          <p>{item.localized_description[locale]}</p>
+        </div>
+        <ReleaseVisual release={item} locale={locale} />
+        {item.links.length > 0 && (
           <div className={styles.ctas}>
             {item.links.map((l) => (
               <a
@@ -74,7 +66,30 @@ export default async function Page({ params }: Props) {
               </a>
             ))}
           </div>
-        </div>
+        )}
+        {item.tracks.length > 0 && (
+          <section>
+            <h2>{t.tracks}</h2>
+            <ol>
+              {item.tracks.map((track) => (
+                <li key={track}>{track}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {item.lyrics.length > 0 && (
+          <section>
+            <h2>{t.lyrics}</h2>
+            <div className={styles.lyrics}>
+              {item.lyrics.map(({ section, text }) => (
+                <div key={section}>
+                  <h3>{section}</h3>
+                  <p lang="ja">{text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "futatsu-no-hoshi",
+    "slug": "futatsu-no-hoshi",
+    "localized_title": {
+      "ja": "二つの星",
+      "ko": "二つの星",
+      "en": "二つの星"
+    },
+    "localized_description": {
+      "ja": "月と太陽の2人組 LUMI:2 デビュー曲。二つの光が出会う物語。",
+      "ko": "달과 태양의 2인조 LUMI:2의 데뷔곡. 두 개의 빛이 만나는 이야기.",
+      "en": "The debut song by LUMI:2, a duo of moon and sun. A story of two lights meeting."
+    },
+    "cover": null,
+    "video_id": "oknPCZPb7bE",
+    "tracks": [],
+    "lyrics": [
+      {
+        "section": "Intro",
+        "text": "Can you hear me?\nOne light, two hearts."
+      },
+      {
+        "section": "Verse 1",
+        "text": "眠らない街の片隅で\n小さな光を見つけた"
+      },
+      {
+        "section": "Verse 2",
+        "text": "ひとりじゃ見えなかった空\n君となら色が変わる"
+      },
+      {
+        "section": "Pre-Chorus",
+        "text": "重なる鼓動\n加速する Emotion\nもう迷わない\nBeyond the horizon"
+      },
+      {
+        "section": "Chorus",
+        "text": "Shine, shine, we are the light\n二つの星が照らす Midnight\nFly, fly, into the sky\n君となら越えられる Tonight"
+      },
+      {
+        "section": "Post-Chorus",
+        "text": "Lu-Lu-LUMI\nOne, two, light it up!\nLu-Lu-LUMI\nNever gonna stop!"
+      }
+    ],
+    "links": [],
+    "release_date": null,
+    "published_at": "2026-12-23T00:48:27+09:00",
+    "rights_status": "cleared",
+    "status": "published"
+  }
+]

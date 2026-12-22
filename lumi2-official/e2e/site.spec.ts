@@ -3,10 +3,13 @@ import { expect, type Page, test } from "@playwright/test";
 const PATHS = [
   "",
   "/news",
+  "/news/futatsu-no-hoshi-mv",
+  "/news/youtube-channel-open",
   "/profile",
   "/profile/rin",
   "/profile/yua",
   "/music",
+  "/music/futatsu-no-hoshi",
   "/movie",
   "/gallery",
   "/gallery/duo",
@@ -105,18 +108,18 @@ test("ライトボックスをキーボードで操作できる", async ({ page 
   await expect(first).toBeFocused();
 });
 
-test("YouTube は再生を押すまで読み込まない", async ({ page }) => {
-  await page.route(/youtube/, (route) => route.fulfill({ body: "player" }));
-  await page.goto("/en/movie");
-  await expect(page.locator("iframe")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Play video/ }).click();
-  await expect(page.locator("iframe")).toHaveAttribute(
-    "src",
-    /youtube-nocookie\.com\/embed\/[\w-]{11}/,
-  );
-  await page.keyboard.press("Escape");
-  await expect(page.locator("iframe")).toHaveCount(0);
-});
+for (const path of ["/movie", "/music", "/music/futatsu-no-hoshi"])
+  test(`${path}: YouTube は再生を押すまで読み込まない`, async ({ page }) => {
+    await page.route(/youtube/, (route) => route.fulfill({ body: "player" }));
+    await page.goto(`/en${path}`);
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await page.getByRole("button", { name: /^Play video/ }).click();
+    await expect(page.locator("iframe")).toHaveAttribute(
+      "src",
+      /youtube-nocookie\.com\/embed\/oknPCZPb7bE/,
+    );
+    await expect(page.locator("iframe")).toBeFocused();
+  });
 
 test("プレビューは noindex と明示表示がある", async ({ page }) => {
   await page.goto("/en");
@@ -125,4 +128,25 @@ test("プレビューは noindex と明示表示がある", async ({ page }) => 
     /noindex/,
   );
   await expect(page.getByText(/^Preview version/)).toBeVisible();
+});
+
+test("ニュースは新しい順、歌詞とリンクが表示される", async ({ page }) => {
+  await page.goto("/ko/news");
+  const rows = page.locator("main li");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText("2026.12.23");
+  await expect(rows.nth(1)).toContainText("2026.12.22");
+  await page.getByRole("button", { name: "MUSIC", exact: true }).click();
+  await expect(rows).toHaveCount(1);
+
+  await page.goto("/ja/music/futatsu-no-hoshi");
+  await expect(page.getByText("Can you hear me?")).toBeVisible();
+  await expect(page.getByText("Never gonna stop!")).toBeVisible();
+
+  await page.goto("/ko/movie");
+  await expect(page.getByRole("link", { name: "Shorts 모음" })).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/playlist?list=PLRQxNyYmzV80",
+  );
+  await expect(page.getByText("© LUMI:2 / SoloEngine")).toBeVisible();
 });

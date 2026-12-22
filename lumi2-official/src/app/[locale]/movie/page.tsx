@@ -1,4 +1,4 @@
-import { MovieGrid } from "@/components/sections";
+import { MovieGrid, VideoLinks } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -22,6 +22,7 @@ export default async function Page({
     <div className={`${styles.wrap} ${styles.page}`}>
       <h1>MOVIE</h1>
       <MovieGrid locale={locale} />
+      <VideoLinks locale={locale} />
     </div>
   );
 }

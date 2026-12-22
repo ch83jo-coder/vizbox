@@ -134,6 +134,7 @@
   width: 34px;
   height: 34px;
   color: var(--tone);
+  filter: drop-shadow(0 0 8px var(--tone));
 }
 .memberText h2,
 .memberText h3 {
@@ -168,6 +169,74 @@
 }
 .mosaic a:hover img {
   filter: brightness(1.12);
+}
+.release {
+  display: grid;
+  gap: 24px 48px;
+  align-items: center;
+}
+.release > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.song,
+.page .songTitle {
+  font-family: var(--font-cjk), sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+.page .songTitle {
+  margin-bottom: 12px;
+}
+.songText {
+  margin: 12px 0 24px;
+}
+.songDetail {
+  display: grid;
+  gap: 32px;
+  max-width: 960px;
+}
+.songDetail h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.lyrics {
+  display: grid;
+  gap: 32px 48px;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--hero);
+}
+.lyrics h3 {
+  margin-bottom: 4px;
+  color: var(--rin);
+  font-size: 14px;
+  font-weight: 500;
+}
+.lyrics div:nth-child(even) h3 {
+  color: var(--yua);
+}
+.lyrics p {
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-line;
+}
+.videoLinks {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.page .newsTitle {
+  font-family: inherit;
+  font-size: clamp(26px, 3.6vw, 44px);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin-bottom: 12px;
 }
 .page {
   padding-top: clamp(40px, 6vw, 80px);
@@ -336,6 +405,15 @@
     grid-column: auto;
     aspect-ratio: auto;
     height: clamp(240px, 31vw, 420px);
+  }
+  .lyrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .videoLinks {
+    display: flex;
+  }
+  .release {
+    grid-template-columns: 3fr 2fr;
   }
   .profile,
   .about {

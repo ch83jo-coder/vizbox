@@ -8,6 +8,7 @@
   border: 1px solid var(--rin);
   border-radius: var(--radius);
   background: rgb(9 13 28 / 45%);
+  box-shadow: 0 0 14px rgb(145 182 242 / 32%);
   transition: background 180ms;
 }
 .button:hover {
@@ -15,6 +16,7 @@
 }
 .button[data-tone="yua"] {
   border-color: var(--yua);
+  box-shadow: 0 0 14px rgb(255 172 183 / 32%);
 }
 .button[data-tone="yua"]:hover {
   background: rgb(255 172 183 / 24%);
@@ -145,6 +147,9 @@
   place-items: center;
   border: 1px solid var(--text);
   border-radius: 50%;
+  box-shadow:
+    -6px 0 22px rgb(145 182 242 / 60%),
+    6px 0 22px rgb(255 172 183 / 60%);
   background: rgb(9 13 28 / 60%);
   transition: background 180ms;
 }
@@ -158,20 +163,17 @@
   gap: 4px 12px;
   padding-top: 12px;
 }
-.movieMeta p {
-  width: 100%;
+.playNote {
+  padding-top: 8px;
   color: var(--muted);
   font-size: 14px;
 }
 .player {
-  display: grid;
-  place-items: center;
-  padding: 0 12px 24px;
-}
-.player iframe {
-  width: min(100%, calc((100dvh - 100px) * 16 / 9));
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
+  border-radius: var(--radius);
 }
 .filters {
   display: flex;

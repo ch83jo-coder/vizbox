@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "id": "futatsu-no-hoshi-mv",
+    "slug": "futatsu-no-hoshi-mv",
+    "category": "MUSIC",
+    "localized_title": {
+      "ja": "「二つの星」MV公開",
+      "ko": "「二つの星」 MV 공개",
+      "en": "“二つの星” music video released"
+    },
+    "localized_body": {
+      "ja": "LUMI:2のデビュー曲「二つの星」のミュージックビデオをYouTubeで公開しました。",
+      "ko": "LUMI:2의 데뷔곡 「二つの星」의 뮤직비디오를 YouTube에 공개했습니다.",
+      "en": "The music video for “二つの星”, the debut song by LUMI:2, is now on YouTube."
+    },
+    "image": null,
+    "link": "https://youtu.be/oknPCZPb7bE",
+    "published_at": "2026-12-23T00:00:00+09:00",
+    "status": "published"
+  },
+  {
+    "id": "youtube-channel-open",
+    "slug": "youtube-channel-open",
+    "category": "NEWS",
+    "localized_title": {
+      "ja": "YouTube公式チャンネル開設",
+      "ko": "YouTube 공식 채널 개설",
+      "en": "Official YouTube channel launched"
+    },
+    "localized_body": {
+      "ja": "LUMI:2のYouTube公式チャンネル(@LUMI2official)を開設しました。",
+      "ko": "LUMI:2의 YouTube 공식 채널(@LUMI2official)을 개설했습니다.",
+      "en": "The official LUMI:2 YouTube channel (@LUMI2official) is now open."
+    },
+    "image": null,
+    "link": "https://www.youtube.com/@LUMI2official",
+    "published_at": "2026-12-22T00:00:00+09:00",
+    "status": "published"
+  }
+]

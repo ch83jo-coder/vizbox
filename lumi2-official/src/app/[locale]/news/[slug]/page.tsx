@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, toPhoto } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
+import ui from "@/components/ui/ui.module.css";
 import { getNews } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props) {
     locale,
     `/news/${item.slug}`,
     item.localized_title[locale],
+    item.localized_body[locale],
   );
 }
 
@@ -38,7 +40,7 @@ export default async function Page({ params }: Props) {
         ← NEWS
       </Link>
       <article className={styles.article}>
-        <h1>{item.localized_title[locale]}</h1>
+        <h1 className={styles.newsTitle}>{item.localized_title[locale]}</h1>
         <p className={styles.meta}>
           {formatDate(item.published_at)} {item.category}
         </p>
@@ -53,6 +55,18 @@ export default async function Page({ params }: Props) {
           />
         )}
         <p>{item.localized_body[locale]}</p>
+        {item.link && (
+          <div className={styles.ctas}>
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={ui.button}
+            >
+              YouTube
+            </a>
+          </div>
+        )}
       </article>
     </div>
   );

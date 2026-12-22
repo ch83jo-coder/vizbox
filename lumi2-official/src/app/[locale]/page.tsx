@@ -8,6 +8,7 @@ import {
   ReleaseGrid,
   Section,
   toPhoto,
+  VideoLinks,
 } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import { Logo } from "@/components/ui/Logo";
@@ -116,6 +117,7 @@ export default async function Home({
       </Section>
       <Section id="movie" title="MOVIE" more={more("movie")}>
         <MovieGrid locale={locale} limit={1} />
+        <VideoLinks locale={locale} />
       </Section>
     </>
   );

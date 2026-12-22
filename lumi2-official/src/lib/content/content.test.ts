@@ -19,7 +19,7 @@ describe("コンテンツ", () => {
     const ids = [
       ...content.getMembers().map((m) => m.image),
       ...content.getGalleries().flatMap((g) => [g.cover, ...g.images]),
-      ...content.getReleases().map((r) => r.cover),
+      ...content.getReleases().flatMap((r) => r.cover ?? []),
       ...content.getMovies().flatMap((m) => m.poster ?? []),
       ...content.getNews().flatMap((n) => n.image ?? []),
     ];
