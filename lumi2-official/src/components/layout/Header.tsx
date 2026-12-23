@@ -66,7 +66,8 @@ export function Header({ locale, labels }: Props) {
           aria-current={l === locale ? "true" : undefined}
           onClick={close}
         >
-          {LOCALE_LABELS[l]}
+          <span className={styles.langShort}>{LOCALE_LABELS[l]}</span>
+          <span className={styles.langFull}>{LOCALE_NAMES[l]}</span>
         </Link>
       ))}
     </nav>
