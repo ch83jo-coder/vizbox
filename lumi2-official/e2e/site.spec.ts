@@ -95,16 +95,21 @@ test("ドロワーは Esc で閉じてフォーカスが戻る", async ({ page }
 
 test("ライトボックスをキーボードで操作できる", async ({ page }) => {
   await page.goto("/en/gallery/solo");
-  const first = page.getByRole("button", { name: /^Enlarge/ }).first();
+  const thumbs = page.getByRole("button", { name: /^Enlarge/ });
+  const first = thumbs.first();
+  const total = await thumbs.count();
+  expect(total).toBeGreaterThan(2);
   await first.focus();
   await page.keyboard.press("Enter");
   const box = page.getByRole("dialog", { name: "Solo" });
-  await expect(box.getByText("1 / 4")).toBeVisible();
+  await expect(box.getByText(`1 / ${total}`, { exact: true })).toBeVisible();
   await page.keyboard.press("ArrowRight");
-  await expect(box.getByText("2 / 4")).toBeVisible();
+  await expect(box.getByText(`2 / ${total}`, { exact: true })).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
-  await expect(box.getByText("4 / 4")).toBeVisible();
+  await expect(
+    box.getByText(`${total} / ${total}`, { exact: true }),
+  ).toBeVisible();
   await expect(box.locator("img")).toBeInViewport({ ratio: 0.99 });
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();

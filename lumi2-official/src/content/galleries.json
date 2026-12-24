@@ -22,7 +22,22 @@
       "en": "Solo"
     },
     "cover": "rin-rooftop",
-    "images": ["rin-rooftop", "yua-lounge", "rin-tunnel", "rin-railway"],
+    "images": [
+      "rin-record-shop",
+      "yua-cafe-terrace",
+      "rin-sakura-river",
+      "yua-seaside-sunset",
+      "rin-observatory",
+      "yua-stage-lights",
+      "rin-rainy-tower",
+      "yua-flower-market",
+      "rin-museum",
+      "yua-arcade",
+      "rin-rooftop",
+      "yua-lounge",
+      "rin-tunnel",
+      "rin-railway"
+    ],
     "published_at": "2026-12-23T00:40:41+09:00",
     "rights_status": "cleared",
     "status": "published"
