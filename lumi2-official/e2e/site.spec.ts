@@ -10,6 +10,7 @@ const PATHS = [
   "/profile/yua",
   "/music",
   "/music/futatsu-no-hoshi",
+  "/music/tsuki-to-coffee",
   "/movie",
   "/gallery",
   "/gallery/duo",
@@ -108,15 +109,23 @@ test("ライトボックスをキーボードで操作できる", async ({ page 
   await expect(first).toBeFocused();
 });
 
-for (const path of ["/movie", "/music", "/music/futatsu-no-hoshi"])
+for (const [path, videoId] of [
+  ["/movie", "a015ePbS_Kw"],
+  ["/music", "a015ePbS_Kw"],
+  ["/music/futatsu-no-hoshi", "oknPCZPb7bE"],
+  ["/music/tsuki-to-coffee", "a015ePbS_Kw"],
+])
   test(`${path}: YouTube は再生を押すまで読み込まない`, async ({ page }) => {
     await page.route(/youtube/, (route) => route.fulfill({ body: "player" }));
     await page.goto(`/en${path}`);
     await expect(page.locator("iframe")).toHaveCount(0);
-    await page.getByRole("button", { name: /^Play video/ }).click();
+    await page
+      .getByRole("button", { name: /^Play video/ })
+      .first()
+      .click();
     await expect(page.locator("iframe")).toHaveAttribute(
       "src",
-      /youtube-nocookie\.com\/embed\/oknPCZPb7bE/,
+      new RegExp(`youtube-nocookie\\.com/embed/${videoId}`),
     );
     await expect(page.locator("iframe")).toBeFocused();
   });

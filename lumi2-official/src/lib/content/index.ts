@@ -15,6 +15,7 @@ import {
   memberSchema,
   movieSchema,
   newsSchema,
+  type Release,
   releaseSchema,
 } from "./schema";
 import {
@@ -74,6 +75,10 @@ export const getMembers = () => members.filter((m) => m.status === "published");
 export const getNews = () => visible(news);
 export const getReleases = () => visible(releases);
 export const getMovies = () => visible(movies);
+/** 動画の正式な題名(MV / PV など)は movies.json を正とする */
+export const videoTitleOf = (r: Release, locale: Locale) =>
+  getMovies().find((m) => m.video_id === r.video_id)?.localized_title[locale] ??
+  `LUMI:2「${r.localized_title[locale]}」`;
 export const getGalleries = () => visible(galleries);
 export const getOfficialLinks = () =>
   Object.entries(links).flatMap(([name, url]) => (url ? [{ name, url }] : []));

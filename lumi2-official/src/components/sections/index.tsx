@@ -15,6 +15,7 @@ import {
   getNews,
   getOfficialLinks,
   getReleases,
+  videoTitleOf,
 } from "@/lib/content";
 import type { Release } from "@/lib/content/schema";
 import type { Locale } from "@/lib/i18n";
@@ -202,7 +203,7 @@ export function ReleaseVisual({
     return (
       <VideoPlayer
         videoId={r.video_id}
-        title={`LUMI:2「${r.localized_title[locale]}」MV`}
+        title={videoTitleOf(r, locale)}
         poster={cover}
         labels={{
           play: MESSAGES[locale].play,

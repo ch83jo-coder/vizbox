@@ -70,7 +70,13 @@ export const releaseSchema = z.object({
   video_id: youtubeId.nullable(),
   tracks: z.array(z.string()),
   /** 原文のまま。改行はそのまま表示する */
-  lyrics: z.array(z.object({ section: z.string(), text: z.string().min(1) })),
+  lyrics: z.array(
+    z.object({
+      section: z.string(),
+      singer: z.enum(["rin", "yua", "both"]).optional(),
+      text: z.string().min(1),
+    }),
+  ),
   links: z.array(z.object({ label: z.string(), url: httpsUrl })),
   release_date: z.iso.date().nullable(),
   published_at: dateTime,

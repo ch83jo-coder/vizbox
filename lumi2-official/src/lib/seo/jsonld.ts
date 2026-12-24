@@ -1,4 +1,4 @@
-import { getImage, getOfficialLinks } from "@/lib/content";
+import { getImage, getOfficialLinks, videoTitleOf } from "@/lib/content";
 import type { Member, Movie, News, Release } from "@/lib/content/schema";
 import type { Locale } from "@/lib/i18n";
 import { PAGE_SEO } from "./pages";
@@ -92,7 +92,7 @@ export function builders(site: string, locale: Locale) {
               : undefined,
           },
         },
-        ...(v ? [{ ...v, name: `LUMI:2「${name}」MV`, description }] : []),
+        ...(v ? [{ ...v, name: videoTitleOf(r, locale), description }] : []),
         crumbs(["MUSIC", "/music"], [name, `/music/${r.slug}`]),
       ];
     },

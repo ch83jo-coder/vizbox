@@ -222,11 +222,14 @@
 }
 .lyrics h3 {
   margin-bottom: 4px;
-  color: var(--rin);
+  color: var(--accent);
   font-size: 14px;
   font-weight: 500;
 }
-.lyrics div:nth-child(even) h3 {
+.lyrics [data-singer="rin"] h3 {
+  color: var(--rin);
+}
+.lyrics [data-singer="yua"] h3 {
   color: var(--yua);
 }
 .lyrics p {

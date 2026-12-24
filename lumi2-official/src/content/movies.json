@@ -1,5 +1,21 @@
 [
   {
+    "id": "tsuki-to-coffee-pv",
+    "slug": "tsuki-to-coffee-pv",
+    "localized_title": {
+      "ja": "LUMI:2「月とコーヒー」PV",
+      "ko": "LUMI:2「月とコーヒー」PV",
+      "en": "LUMI:2「月とコーヒー」PV"
+    },
+    "poster": "tsuki-to-coffee-pv",
+    "provider": "youtube",
+    "video_id": "a015ePbS_Kw",
+    "duration": null,
+    "published_at": "2026-12-24T00:00:00+09:00",
+    "rights_status": "cleared",
+    "status": "published"
+  },
+  {
     "id": "futatsu-no-hoshi-mv",
     "slug": "futatsu-no-hoshi-mv",
     "localized_title": {

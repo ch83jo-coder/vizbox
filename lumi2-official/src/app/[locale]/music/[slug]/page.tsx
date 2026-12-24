@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
+const SINGERS = { rin: "RIN", yua: "YUA", both: "RIN × YUA" };
+
 export default async function Page({ params }: Props) {
   const { locale, item } = await load(params);
   const t = MESSAGES[locale];
@@ -85,9 +87,11 @@ export default async function Page({ params }: Props) {
           <section>
             <h2>{t.lyrics}</h2>
             <div className={styles.lyrics}>
-              {item.lyrics.map(({ section, text }) => (
-                <div key={section}>
-                  <h3>{section}</h3>
+              {item.lyrics.map(({ section, singer, text }) => (
+                <div key={text} data-singer={singer}>
+                  <h3>
+                    {singer ? `${section} · ${SINGERS[singer]}` : section}
+                  </h3>
                   <p lang="ja">{text}</p>
                 </div>
               ))}

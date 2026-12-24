@@ -1,5 +1,79 @@
 [
   {
+    "id": "tsuki-to-coffee",
+    "slug": "tsuki-to-coffee",
+    "localized_title": {
+      "ja": "月とコーヒー",
+      "ko": "月とコーヒー",
+      "en": "月とコーヒー"
+    },
+    "localized_description": {
+      "ja": "ジャズ風の新曲。雨の夜のジャズカフェで、ふたりの時間をどうぞ。",
+      "ko": "재즈풍의 신곡. 비 오는 밤의 재즈 카페에서 두 사람의 시간을 즐겨보세요.",
+      "en": "A new jazz-style song. Spend a rainy night with the two of them in a jazz cafe."
+    },
+    "cover": "tsuki-to-coffee-pv",
+    "video_id": "a015ePbS_Kw",
+    "tracks": [],
+    "lyrics": [
+      {
+        "section": "Verse 1",
+        "singer": "rin",
+        "text": "雨粒が踊る窓辺\n眠らない街の灯り\n冷めかけたコーヒーに\n小さな月を浮かべた"
+      },
+      {
+        "section": "Verse 2",
+        "singer": "yua",
+        "text": "君の隣に座れば\n夜も少し暖かい\n言葉なんてなくても\n心は歌い出す"
+      },
+      {
+        "section": "Pre-Chorus",
+        "singer": "rin",
+        "text": "月がきれいだね"
+      },
+      {
+        "section": "Pre-Chorus",
+        "singer": "yua",
+        "text": "明日も会えるかな"
+      },
+      {
+        "section": "Pre-Chorus",
+        "singer": "both",
+        "text": "時計の針を止めて\nもう少しだけ"
+      },
+      {
+        "section": "Chorus",
+        "singer": "both",
+        "text": "Moonlight, coffee, you and me\nふたりだけのメロディー\n雨音に合わせながら\n夜の続きを歌おう\n\nMoonlight, coffee, stay with me\n夢が溶けるその前に\n月と太陽が出会う\n秘密のカフェで"
+      },
+      {
+        "section": "Verse 3",
+        "singer": "both",
+        "text": "苦い夜もあるけれど\n甘い夢をひとさじ\n違う色のふたりなら\n世界はもっと輝く"
+      },
+      {
+        "section": "Bridge",
+        "singer": "both",
+        "text": "もしも夜が終わっても\nこの温もり忘れない\n朝焼けの向こう側で\nまた君と笑いたい"
+      },
+      {
+        "section": "Final Chorus",
+        "singer": "both",
+        "text": "Moonlight, coffee, you and me\n終わらないこのメロディー\n星が眠るその時まで\nふたりの夢を歌おう\n\nMoonlight, coffee, stay with me\n明日へ続くハーモニー\n月と太陽が出会う\n秘密のカフェで"
+      },
+      {
+        "section": "Outro",
+        "text": "La la la...\nGood night, my sunshine.\nGood night, my moonlight."
+      }
+    ],
+    "links": [],
+    "release_date": null,
+    "published_at": "2026-12-24T00:00:00+09:00",
+    "rights_status": "cleared",
+    "status": "published",
+    "og_image": "og-tsuki-to-coffee"
+  },
+  {
     "id": "futatsu-no-hoshi",
     "slug": "futatsu-no-hoshi",
     "localized_title": {

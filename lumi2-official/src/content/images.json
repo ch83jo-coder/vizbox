@@ -178,5 +178,29 @@
     "generation_source": "ai_generated_provided_by_operator",
     "rights_status": "cleared",
     "approved_at": "2026-12-23T00:40:41+09:00"
+  },
+  {
+    "id": "tsuki-to-coffee-pv",
+    "path": "/images/tsuki-to-coffee-pv.webp",
+    "width": 1280,
+    "height": 720,
+    "alt_ja": "雨の夜のカフェで、コーヒーを前に見つめ合うRINとYUA。窓の外に三日月",
+    "alt_ko": "비 오는 밤의 카페에서 커피를 앞에 두고 마주 보는 RIN과 YUA. 창밖에 초승달",
+    "alt_en": "RIN and YUA looking at each other over coffee in a cafe on a rainy night, a crescent moon outside the window",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-24T09:42:00+09:00"
+  },
+  {
+    "id": "og-tsuki-to-coffee",
+    "path": "/images/og-tsuki-to-coffee.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt_ja": "雨の夜のカフェで、コーヒーを前に見つめ合うRINとYUA。窓の外に三日月",
+    "alt_ko": "비 오는 밤의 카페에서 커피를 앞에 두고 마주 보는 RIN과 YUA. 창밖에 초승달",
+    "alt_en": "RIN and YUA looking at each other over coffee in a cafe on a rainy night, a crescent moon outside the window",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-24T09:42:00+09:00"
   }
 ]
