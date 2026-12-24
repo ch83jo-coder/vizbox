@@ -4,7 +4,7 @@ import { ReleaseVisual } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import { JsonLd } from "@/components/ui/JsonLd";
 import ui from "@/components/ui/ui.module.css";
-import { getReleases } from "@/lib/content";
+import { getReleases, videoTitleOf } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { pageMetadata } from "@/lib/seo";
@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     locale,
     path: `/music/${item.slug}`,
-    title: `${item.localized_title[locale]} ${MESSAGES[locale].songTitleSuffix} | LUMI:2`,
+    title: item.lyrics.length
+      ? `${item.localized_title[locale]} ${MESSAGES[locale].songTitleSuffix} | LUMI:2`
+      : `${videoTitleOf(item, locale)} | ${MESSAGES[locale].officialSite}`,
     description: item.localized_description[locale],
     image: item.og_image,
   });

@@ -11,6 +11,8 @@ const PATHS = [
   "/music",
   "/music/futatsu-no-hoshi",
   "/music/tsuki-to-coffee",
+  "/music/tsuki-to-taiyo-no-christmas",
+  "/news/tsuki-to-taiyo-no-christmas",
   "/movie",
   "/gallery",
   "/gallery/duo",
@@ -110,8 +112,8 @@ test("ライトボックスをキーボードで操作できる", async ({ page 
 });
 
 for (const [path, videoId] of [
-  ["/movie", "a015ePbS_Kw"],
-  ["/music", "a015ePbS_Kw"],
+  ["/movie", "U1UzBdK0qF0"],
+  ["/music", "U1UzBdK0qF0"],
   ["/music/futatsu-no-hoshi", "oknPCZPb7bE"],
   ["/music/tsuki-to-coffee", "a015ePbS_Kw"],
 ])
@@ -142,11 +144,16 @@ test("プレビューは noindex と明示表示がある", async ({ page }) => 
 test("ニュースは新しい順、歌詞とリンクが表示される", async ({ page }) => {
   await page.goto("/ko/news");
   const rows = page.locator("main li");
-  await expect(rows).toHaveCount(2);
-  await expect(rows.nth(0)).toContainText("2026.12.23");
-  await expect(rows.nth(1)).toContainText("2026.12.22");
+  const dates = (await rows.allTextContents()).map(
+    (text) => text.match(/\d{4}\.\d{2}\.\d{2}/)?.[0] ?? "",
+  );
+  expect(dates.length).toBeGreaterThan(1);
+  expect(dates).not.toContain("");
+  expect(dates).toEqual([...dates].sort().reverse());
   await page.getByRole("button", { name: "MUSIC", exact: true }).click();
-  await expect(rows).toHaveCount(1);
+  await expect(rows.filter({ hasNotText: "MUSIC" })).toHaveCount(0);
+  await expect(rows.first()).toBeVisible();
+  expect(await rows.count()).toBeLessThan(dates.length);
 
   await page.goto("/ja/music/futatsu-no-hoshi");
   await expect(page.getByText("Can you hear me?")).toBeVisible();

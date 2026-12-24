@@ -202,5 +202,29 @@
     "generation_source": "ai_generated_provided_by_operator",
     "rights_status": "cleared",
     "approved_at": "2026-12-24T09:42:00+09:00"
+  },
+  {
+    "id": "tsuki-to-taiyo-no-christmas-pv",
+    "path": "/images/tsuki-to-taiyo-no-christmas-pv.webp",
+    "width": 1280,
+    "height": 720,
+    "alt_ja": "クリスマスの飾りに囲まれたカフェで、サンタ帽をかぶって笑い合うRINとYUAのイラスト",
+    "alt_ko": "크리스마스 장식이 가득한 카페에서 산타 모자를 쓰고 함께 웃는 RIN과 YUA 일러스트",
+    "alt_en": "Illustration of RIN and YUA laughing together in Santa hats at a cafe full of Christmas decorations",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-24T13:20:00+09:00"
+  },
+  {
+    "id": "og-tsuki-to-taiyo-no-christmas",
+    "path": "/images/og-tsuki-to-taiyo-no-christmas.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt_ja": "クリスマスの飾りに囲まれたカフェで、サンタ帽をかぶって笑い合うRINとYUAのイラスト",
+    "alt_ko": "크리스마스 장식이 가득한 카페에서 산타 모자를 쓰고 함께 웃는 RIN과 YUA 일러스트",
+    "alt_en": "Illustration of RIN and YUA laughing together in Santa hats at a cafe full of Christmas decorations",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-24T13:20:00+09:00"
   }
 ]

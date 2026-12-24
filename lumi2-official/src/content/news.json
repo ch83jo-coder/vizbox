@@ -1,5 +1,25 @@
 [
   {
+    "id": "tsuki-to-taiyo-no-christmas",
+    "slug": "tsuki-to-taiyo-no-christmas",
+    "category": "MUSIC",
+    "localized_title": {
+      "ja": "クリスマスソング「月と太陽のクリスマス」公開",
+      "ko": "크리스마스 송 「月と太陽のクリスマス」 발매",
+      "en": "Christmas song “月と太陽のクリスマス” is out now"
+    },
+    "localized_body": {
+      "ja": "LUMI:2のクリスマスソング「月と太陽のクリスマス」のPVをYouTubeで公開しました。",
+      "ko": "LUMI:2의 크리스마스 송 「月と太陽のクリスマス」의 PV를 YouTube에 공개했습니다.",
+      "en": "The video for “月と太陽のクリスマス”, a Christmas song by LUMI:2, is now on YouTube."
+    },
+    "image": "tsuki-to-taiyo-no-christmas-pv",
+    "link": "https://youtu.be/U1UzBdK0qF0",
+    "published_at": "2026-12-24T13:14:00+09:00",
+    "status": "published",
+    "og_image": "og-tsuki-to-taiyo-no-christmas"
+  },
+  {
     "id": "futatsu-no-hoshi-mv",
     "slug": "futatsu-no-hoshi-mv",
     "category": "MUSIC",

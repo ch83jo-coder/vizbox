@@ -1,5 +1,21 @@
 [
   {
+    "id": "tsuki-to-taiyo-no-christmas-pv",
+    "slug": "tsuki-to-taiyo-no-christmas-pv",
+    "localized_title": {
+      "ja": "LUMI:2「月と太陽のクリスマス」PV",
+      "ko": "LUMI:2「月と太陽のクリスマス」PV",
+      "en": "LUMI:2「月と太陽のクリスマス」PV"
+    },
+    "poster": "tsuki-to-taiyo-no-christmas-pv",
+    "provider": "youtube",
+    "video_id": "U1UzBdK0qF0",
+    "duration": null,
+    "published_at": "2026-12-24T13:14:00+09:00",
+    "rights_status": "cleared",
+    "status": "published"
+  },
+  {
     "id": "tsuki-to-coffee-pv",
     "slug": "tsuki-to-coffee-pv",
     "localized_title": {

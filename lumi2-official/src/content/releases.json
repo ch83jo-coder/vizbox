@@ -1,5 +1,29 @@
 [
   {
+    "id": "tsuki-to-taiyo-no-christmas",
+    "slug": "tsuki-to-taiyo-no-christmas",
+    "localized_title": {
+      "ja": "月と太陽のクリスマス",
+      "ko": "月と太陽のクリスマス",
+      "en": "月と太陽のクリスマス"
+    },
+    "localized_description": {
+      "ja": "月のRINと太陽のYUA、LUMI:2のクリスマスソング。",
+      "ko": "달의 RIN과 태양의 YUA, LUMI:2의 크리스마스 송.",
+      "en": "A Christmas song from LUMI:2: RIN, the moon, and YUA, the sun."
+    },
+    "cover": "tsuki-to-taiyo-no-christmas-pv",
+    "video_id": "U1UzBdK0qF0",
+    "tracks": [],
+    "lyrics": [],
+    "links": [],
+    "release_date": null,
+    "published_at": "2026-12-24T13:14:00+09:00",
+    "rights_status": "cleared",
+    "status": "published",
+    "og_image": "og-tsuki-to-taiyo-no-christmas"
+  },
+  {
     "id": "tsuki-to-coffee",
     "slug": "tsuki-to-coffee",
     "localized_title": {
