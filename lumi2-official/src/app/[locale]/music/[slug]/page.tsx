@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ReleaseVisual } from "@/components/sections";
+import { ListenLinks, ReleaseVisual } from "@/components/sections";
 import styles from "@/components/sections/sections.module.css";
 import { JsonLd } from "@/components/ui/JsonLd";
-import ui from "@/components/ui/ui.module.css";
 import { getReleases, videoTitleOf } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
@@ -59,22 +58,7 @@ export default async function Page({ params }: Props) {
           <p>{item.localized_description[locale]}</p>
         </div>
         <ReleaseVisual release={item} locale={locale} />
-        {item.links.length > 0 && (
-          <div className={styles.ctas}>
-            {item.links.map((l) => (
-              <a
-                key={l.url}
-                href={l.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={ui.button}
-                aria-label={`${t.listen}: ${l.label}`}
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-        )}
+        <ListenLinks release={item} locale={locale} />
         {item.tracks.length > 0 && (
           <section>
             <h2>{t.tracks}</h2>

@@ -78,6 +78,7 @@ export function builders(site: string, locale: Locale) {
           url: url(`/music/${r.slug}`),
           image: r.cover ? image(r.cover) : undefined,
           datePublished: r.release_date ?? undefined,
+          sameAs: r.links.length ? r.links.map((l) => l.url) : undefined,
           byArtist: { "@type": "MusicGroup", ...group, name: "LUMI:2" },
           recordingOf: {
             "@type": "MusicComposition",

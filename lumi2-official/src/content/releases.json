@@ -139,8 +139,13 @@
         "text": "Lu-Lu-LUMI\nOne, two, light it up!\nLu-Lu-LUMI\nNever gonna stop!"
       }
     ],
-    "links": [],
-    "release_date": null,
+    "links": [
+      {
+        "label": "Apple Music",
+        "url": "https://music.apple.com/jp/album/%E4%BA%8C%E3%81%A4%E3%81%AE%E6%98%9F/6851992351?i=6851992355"
+      }
+    ],
+    "release_date": "2026-12-24",
     "published_at": "2026-12-23T00:00:00+09:00",
     "rights_status": "cleared",
     "status": "published",

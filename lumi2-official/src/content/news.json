@@ -1,5 +1,25 @@
 [
   {
+    "id": "futatsu-no-hoshi-apple-music",
+    "slug": "futatsu-no-hoshi-apple-music",
+    "category": "MUSIC",
+    "localized_title": {
+      "ja": "「二つの星」Apple Musicで配信開始",
+      "ko": "「二つの星」 Apple Music 발매",
+      "en": "“二つの星” is now on Apple Music"
+    },
+    "localized_body": {
+      "ja": "LUMI:2のデビュー曲「二つの星」を、2026年12月24日にApple Musicでリリースしました。",
+      "ko": "LUMI:2의 데뷔곡 「二つの星」을 2026년 12월 24일 Apple Music에 발매했습니다.",
+      "en": "“二つの星”, the debut song by LUMI:2, was released on Apple Music on December 24, 2026."
+    },
+    "image": "futatsu-no-hoshi-mv",
+    "link": "https://music.apple.com/jp/album/%E4%BA%8C%E3%81%A4%E3%81%AE%E6%98%9F/6851992351?i=6851992355",
+    "published_at": "2026-12-26T02:30:00+09:00",
+    "status": "published",
+    "og_image": "og-futatsu-no-hoshi"
+  },
+  {
     "id": "tsuki-to-taiyo-no-christmas",
     "slug": "tsuki-to-taiyo-no-christmas",
     "category": "MUSIC",

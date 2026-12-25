@@ -9,6 +9,7 @@ const PATHS = [
   "/profile/rin",
   "/profile/yua",
   "/music",
+  "/news/futatsu-no-hoshi-apple-music",
   "/music/futatsu-no-hoshi",
   "/music/tsuki-to-coffee",
   "/music/tsuki-to-taiyo-no-christmas",
@@ -163,6 +164,10 @@ test("ニュースは新しい順、歌詞とリンクが表示される", async
   await page.goto("/ja/music/futatsu-no-hoshi");
   await expect(page.getByText("Can you hear me?")).toBeVisible();
   await expect(page.getByText("Never gonna stop!")).toBeVisible();
+  await expect(page.getByText("2026.12.24")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("link", { name: /^Apple Music/ }),
+  ).toHaveAttribute("href", /music\.apple\.com\/jp\/album\/.*6851992355$/);
 
   await page.goto("/ko/movie");
   await expect(page.getByRole("link", { name: "Shorts 모음" })).toHaveAttribute(

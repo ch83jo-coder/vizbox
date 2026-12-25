@@ -180,11 +180,42 @@ export function ReleaseGrid({
             </h3>
             <ReviewTag item={r} locale={locale} />
             <p className={styles.songText}>{r.localized_description[locale]}</p>
-            <Link href={`/${locale}/music/${r.slug}`} className={ui.button}>
-              {t.viewSong}
-            </Link>
+            <div className={styles.releaseLinks}>
+              <Link href={`/${locale}/music/${r.slug}`} className={ui.button}>
+                {t.viewSong}
+              </Link>
+              <ListenLinks release={r} locale={locale} />
+            </div>
           </div>
         </div>
+      ))}
+    </div>
+  );
+}
+
+/** 配信サービスへのボタン。リンクがない曲では何も出さない */
+export function ListenLinks({
+  release: r,
+  locale,
+}: {
+  release: Release;
+  locale: Locale;
+}) {
+  if (r.links.length === 0) return null;
+  return (
+    <div className={styles.releaseLinks}>
+      {r.links.map((l) => (
+        <a
+          key={l.url}
+          href={l.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={ui.button}
+          data-tone="yua"
+          aria-label={`${l.label}: ${MESSAGES[locale].listen} - ${r.localized_title[locale]}`}
+        >
+          {l.label}
+        </a>
       ))}
     </div>
   );

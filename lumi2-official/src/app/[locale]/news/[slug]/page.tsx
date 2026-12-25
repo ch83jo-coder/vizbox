@@ -69,7 +69,9 @@ export default async function Page({ params }: Props) {
               rel="noopener noreferrer"
               className={ui.button}
             >
-              YouTube
+              {new URL(item.link).hostname === "music.apple.com"
+                ? "Apple Music"
+                : "YouTube"}
             </a>
           </div>
         )}
