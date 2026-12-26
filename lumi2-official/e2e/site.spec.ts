@@ -147,6 +147,22 @@ test("プレビューは noindex と明示表示がある", async ({ page }) => 
   await expect(page.getByText(/^Preview version/)).toBeVisible();
 });
 
+test("ファビコンを取得できる", async ({ page, request }) => {
+  expect((await request.get("/favicon.ico")).headers()["content-type"]).toMatch(
+    /^image\/(x-icon|vnd\.microsoft\.icon)/,
+  );
+  await page.goto("/ja");
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+    .evaluateAll((links) => links.map((l) => (l as HTMLLinkElement).href));
+  expect(icons.length).toBeGreaterThanOrEqual(4);
+  for (const url of icons) {
+    const res = await request.get(url);
+    expect(res.status(), url).toBe(200);
+    expect(res.headers()["content-type"], url).toMatch(/^image\//);
+  }
+});
+
 test("ニュースは新しい順、歌詞とリンクが表示される", async ({ page }) => {
   await page.goto("/ko/news");
   const rows = page.locator("main li");

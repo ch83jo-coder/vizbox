@@ -40,7 +40,7 @@ export function builders(site: string, locale: Locale) {
         url: site,
         description: PAGE_SEO[locale].about.description,
         image: image("og-default"),
-        logo: `${site}/brand/favicon.png`,
+        logo: `${site}/brand/icon-512.png`,
         sameAs: getOfficialLinks()
           .filter(({ name }) => name !== "youtube_shorts")
           .map((l) => l.url),
