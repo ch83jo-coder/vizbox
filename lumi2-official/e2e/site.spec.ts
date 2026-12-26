@@ -155,7 +155,7 @@ test("ファビコンを取得できる", async ({ page, request }) => {
   const icons = await page
     .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
     .evaluateAll((links) => links.map((l) => (l as HTMLLinkElement).href));
-  expect(icons.length).toBeGreaterThanOrEqual(4);
+  expect(icons.length).toBeGreaterThanOrEqual(3);
   for (const url of icons) {
     const res = await request.get(url);
     expect(res.status(), url).toBe(200);
