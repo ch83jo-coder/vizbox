@@ -1,5 +1,21 @@
 [
   {
+    "id": "with-you-im-home",
+    "slug": "with-you-im-home",
+    "localized_title": {
+      "ja": "LUMI:2「With You, I'm Home」",
+      "ko": "LUMI:2「With You, I'm Home」",
+      "en": "LUMI:2「With You, I'm Home」"
+    },
+    "poster": null,
+    "provider": "youtube",
+    "video_id": "pmvkw9u2Kdk",
+    "duration": null,
+    "published_at": "2026-12-30T15:10:00+09:00",
+    "rights_status": "cleared",
+    "status": "published"
+  },
+  {
     "id": "tsuki-to-taiyo-no-christmas-pv",
     "slug": "tsuki-to-taiyo-no-christmas-pv",
     "localized_title": {
