@@ -346,5 +346,29 @@
     "generation_source": "ai_generated_provided_by_operator",
     "rights_status": "cleared",
     "approved_at": "2026-12-24T14:00:00+09:00"
+  },
+  {
+    "id": "with-you-im-home",
+    "path": "/images/with-you-im-home.webp",
+    "width": 1280,
+    "height": 720,
+    "alt_ja": "冬の夜、隣り合って笑うRINとYUA",
+    "alt_ko": "겨울밤, 나란히 앉아 웃는 RIN과 YUA",
+    "alt_en": "RIN and YUA laughing together on a winter night",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-30T15:10:00+09:00"
+  },
+  {
+    "id": "og-with-you-im-home",
+    "path": "/images/og-with-you-im-home.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt_ja": "冬の夜、隣り合って笑うRINとYUA",
+    "alt_ko": "겨울밤, 나란히 앉아 웃는 RIN과 YUA",
+    "alt_en": "RIN and YUA laughing together on a winter night",
+    "generation_source": "ai_generated_provided_by_operator",
+    "rights_status": "cleared",
+    "approved_at": "2026-12-30T15:10:00+09:00"
   }
 ]

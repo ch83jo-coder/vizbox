@@ -1,5 +1,70 @@
 [
   {
+    "id": "with-you-im-home",
+    "slug": "with-you-im-home",
+    "localized_title": {
+      "ja": "With You, I'm Home",
+      "ko": "With You, I'm Home",
+      "en": "With You, I'm Home"
+    },
+    "localized_description": {
+      "ja": "眠れない夜、君の声を聞くと心がほどける。RINとYUAが歌う、ふたりの帰る場所。",
+      "ko": "잠들지 못하는 밤, 네 목소리를 들으면 마음이 풀려. RIN과 YUA가 서로에게 돌아갈 곳이 되어 주는 이야기.",
+      "en": "On a sleepless night, a familiar voice feels like home. A duet by RIN and YUA."
+    },
+    "cover": "with-you-im-home",
+    "video_id": "pmvkw9u2Kdk",
+    "tracks": [],
+    "lyrics": [
+      {
+        "section": "Intro",
+        "singer": "rin",
+        "text": "眠れない夜の隅で\n君の声を思い出す\n消えそうな小さな光\nそっと胸に灯して"
+      },
+      {
+        "section": "Verse 1",
+        "singer": "rin",
+        "text": "窓に映る私の顔\n少し疲れて見えたけど\n君から届いた短い言葉\nそれだけで笑えたんだ"
+      },
+      {
+        "section": "Verse 2",
+        "singer": "yua",
+        "text": "ねえ、無理に笑わなくていい\n答えなんて今はいらない\n遠回りした今日だって\nきっと明日につながってる\n言えなかった言葉も\n隠していた涙も\n全部そのままでいいよ\n私がここにいるから"
+      },
+      {
+        "section": "Pre-Chorus",
+        "singer": "both",
+        "text": "月が雲に隠れても\n太陽がまだ眠っても\nふたりの光は消えない"
+      },
+      {
+        "section": "Chorus",
+        "singer": "both",
+        "text": "With you, I'm home\n君の声が聞こえる場所\n世界が静かになる\n心がほどけてゆく\nWith you, I'm home\n何も飾らなくていい\n明日が見えない夜も\nふたりなら歩いてゆける"
+      },
+      {
+        "section": "Bridge",
+        "singer": "both",
+        "text": "(RIN) 強くなれない日も\n(YUA) 夢を見失う日も\n(RIN) 君が私を見つけて\n(YUA) 私が君を照らすよ"
+      },
+      {
+        "section": "Final Chorus",
+        "singer": "both",
+        "text": "With you, I'm home\n離れていても感じてる\n月と太陽のように\n同じ空を守ってる\nWith you, I'm home\nいつか振り返る未来\n今日の小さな光が\nふたりの星になりますように"
+      },
+      {
+        "section": "Outro",
+        "singer": "both",
+        "text": "おやすみ\nまた明日ね\nWith you, I'm home..."
+      }
+    ],
+    "links": [],
+    "release_date": null,
+    "published_at": "2026-12-30T15:10:00+09:00",
+    "rights_status": "cleared",
+    "status": "published",
+    "og_image": "og-with-you-im-home"
+  },
+  {
     "id": "tsuki-to-taiyo-no-christmas",
     "slug": "tsuki-to-taiyo-no-christmas",
     "localized_title": {
