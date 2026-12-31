@@ -26,8 +26,4 @@
 3. 静的サイトなら Framework Preset は Other、Build Command は空欄
 4. Next.js のプロジェクト(`fire-ready`、`lumi2-official`)は Framework Preset を Next.js にし、Build Command は既定のまま
 
-プロジェクトごとに Vercel プロジェクトを1つ作る形になります。関係ないフォルダの変更で再デプロイされないよう、各プロジェクトの Settings → Git で "Ignored Build Step" に次を設定しておくと便利です。
-
-```
-git diff HEAD^ HEAD --quiet -- .
-```
+各プロジェクトの `vercel.json` に `ignoreCommand` を設定しています。同じブランチの前回成功したデプロイから対象フォルダに変更がなければ、ビルドをスキップします。初回デプロイなどで比較できない場合はビルドします。

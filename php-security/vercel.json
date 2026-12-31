@@ -3,5 +3,6 @@
   "trailingSlash": true,
   "cleanUrls": true,
   "buildCommand": "node scripts/build-seo.mjs",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "ignoreCommand": "if [ -n \"${VERCEL_GIT_PREVIOUS_SHA:-}\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- .; then exit 0; fi; exit 1"
 }

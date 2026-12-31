@@ -49,4 +49,4 @@ E2E のフルページ画面は `test-results/screens/` に保存されます（
 
 Vercel で Root Directory を `fire-ready` に設定。Framework Preset は Next.js（自動検出）、Build Command・Output は既定のまま。Node.js は 22.x。
 
-他フォルダの変更で再デプロイされないよう、Settings → Git の Ignored Build Step に `git diff HEAD^ HEAD --quiet -- .` を設定してください。
+ビルドのスキップ条件は `vercel.json` の `ignoreCommand` で管理します。
