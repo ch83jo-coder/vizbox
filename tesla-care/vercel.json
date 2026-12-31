@@ -1,1 +1,9 @@
-{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/guides/:slug/","destination":"/","permanent":true},{"source":"/:lang(ja|en)/guides/:slug/","destination":"/:lang/","permanent":true}]}
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/guides/:slug/", "destination": "/", "permanent": true },
+    { "source": "/:lang(ja|en)/guides/:slug/", "destination": "/:lang/", "permanent": true }
+  ],
+  "ignoreCommand": "if [ -n \"${VERCEL_GIT_PREVIOUS_SHA:-}\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- .; then exit 0; fi; exit 1"
+}
